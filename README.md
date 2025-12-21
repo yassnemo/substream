@@ -36,7 +36,7 @@ SubStream provides a centralized dashboard for tracking all subscription service
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/yassnemo/substream.git
    cd substream
    ```
 
