@@ -6,6 +6,12 @@ A modern subscription tracking application that helps users manage recurring pay
 
 SubStream provides a centralized dashboard for tracking all subscription services. Users can monitor monthly and yearly spending, receive renewal reminders, and identify unused subscriptions that could be cancelled.
 
+## Screenshots
+
+<img width="2976" height="1830" alt="localhost_8080_ (1)" src="https://github.com/user-attachments/assets/dffd7c76-b9bd-4618-bcd7-51de985630ec" />
+---
+<img width="2976" height="1830" alt="localhost_8080_" src="https://github.com/user-attachments/assets/4b80662d-e1ce-4c8f-a175-49bbcecd75e9" />
+
 ## Technology Stack
 
 | Category | Technology |
