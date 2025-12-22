@@ -37,7 +37,7 @@ const ProfileSheet = ({ isOpen, onClose }: ProfileSheetProps) => {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border rounded-t-3xl max-h-[80vh] overflow-hidden md:hidden"
+            className="fixed bottom-0 left-0 right-0 z-50 bg-card border-t border-border rounded-t-3xl max-h-[85vh] overflow-hidden md:hidden"
           >
             {/* Handle */}
             <div className="flex justify-center py-3">
@@ -45,7 +45,7 @@ const ProfileSheet = ({ isOpen, onClose }: ProfileSheetProps) => {
             </div>
 
             {/* Content */}
-            <div className="px-6 pb-8">
+            <div className="px-6 pb-24">
               {/* Header */}
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold text-foreground">Profile</h2>

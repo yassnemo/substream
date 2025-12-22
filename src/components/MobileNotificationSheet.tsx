@@ -45,7 +45,7 @@ const MobileNotificationSheet = ({ isOpen, onClose }: MobileNotificationSheetPro
 
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
-      <SheetContent side="bottom" className="h-[85vh] rounded-t-3xl pb-safe">
+      <SheetContent side="bottom" className="h-[85vh] rounded-t-3xl pb-24">
         <SheetHeader className="pb-4 border-b border-border">
           <div className="flex items-center justify-between">
             <SheetTitle className="flex items-center gap-2">
