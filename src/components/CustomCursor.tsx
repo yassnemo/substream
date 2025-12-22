@@ -4,7 +4,7 @@ import { motion, useSpring, useMotionValue } from 'framer-motion';
 const CustomCursor = () => {
   const [isHovering, setIsHovering] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(true); // Default to true to prevent flash on mobile
 
   const cursorX = useMotionValue(0);
   const cursorY = useMotionValue(0);
@@ -15,9 +15,14 @@ const CustomCursor = () => {
   const cursorYSpring = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    // Check if device is touch/mobile
+    // Check if device is touch/mobile - multiple detection methods
     const checkMobile = () => {
-      setIsMobile(window.matchMedia('(hover: none)').matches);
+      const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      const hasHover = window.matchMedia('(hover: hover)').matches;
+      const isSmallScreen = window.innerWidth < 768;
+      
+      // Consider mobile if: has touch AND no hover, OR is small screen
+      setIsMobile((hasTouch && !hasHover) || isSmallScreen);
     };
     
     checkMobile();
