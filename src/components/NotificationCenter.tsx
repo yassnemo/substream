@@ -44,15 +44,15 @@ const NotificationCenter = () => {
         whileTap={{ scale: 0.95 }}
       >
         <Bell size={20} />
-        {unreadCount > 0 && (
-          <motion.span
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            className="absolute -top-1 -right-1 w-5 h-5 bg-primary text-primary-foreground text-xs font-bold rounded-full flex items-center justify-center"
-          >
-            {unreadCount > 9 ? '9+' : unreadCount}
-          </motion.span>
-        )}
+        <span
+          className={`absolute -top-1 -right-1 w-5 h-5 text-xs font-bold rounded-full flex items-center justify-center ${
+            unreadCount > 0 
+              ? 'bg-destructive text-destructive-foreground' 
+              : 'bg-muted text-muted-foreground'
+          }`}
+        >
+          {unreadCount > 9 ? '9+' : unreadCount}
+        </span>
       </motion.button>
 
       {/* Dropdown */}

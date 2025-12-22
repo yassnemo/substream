@@ -104,7 +104,7 @@ const Settings = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="w-full flex items-center gap-4 py-4 px-3 mt-4 hover:bg-muted/10 transition-colors active:bg-muted/20 rounded-lg"
+        className="w-full flex items-center gap-4 py-4 px-3 mt-4 mb-24 hover:bg-muted/10 transition-colors active:bg-muted/20 rounded-lg"
       >
         <LogOut size={20} className="text-destructive" />
         <span className="font-medium text-destructive">Sign Out</span>
@@ -395,13 +395,6 @@ const Settings = () => {
             </div>
           </div>
         </div>
-      </div>
-      
-      {/* Footer - Fixed at bottom */}
-      <div className="fixed bottom-20 left-0 right-0 py-4 md:hidden">
-        <p className="text-xs text-muted-foreground text-center">
-          Designed by Yassine Erradouani
-        </p>
       </div>
     </>
   );
