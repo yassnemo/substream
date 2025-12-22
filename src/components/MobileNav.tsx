@@ -98,15 +98,15 @@ const MobileNav = ({
                 </motion.div>
               ) : (
                 <>
-                  <div className="relative">
+                  <div className="relative w-5 h-5 flex items-center justify-center">
                     <item.icon size={20} strokeWidth={item.active ? 2.5 : 2} />
-                    {item.badge && item.badge > 0 && (
-                      <span className="absolute -top-1.5 -right-1.5 w-4 h-4 bg-destructive text-destructive-foreground text-[9px] font-bold rounded-full flex items-center justify-center">
+                    {item.badge > 0 && (
+                      <span className="absolute -top-1.5 -right-2.5 min-w-4 h-4 px-1 bg-destructive text-destructive-foreground text-[9px] font-bold rounded-full flex items-center justify-center">
                         {item.badge > 9 ? '9+' : item.badge}
                       </span>
                     )}
                   </div>
-                  <span className={`text-[10px] mt-0.5 ${item.active ? 'font-semibold' : 'font-medium'}`}>
+                  <span className={`text-[10px] mt-0.5 whitespace-nowrap ${item.active ? 'font-semibold' : 'font-medium'}`}>
                     {item.label}
                   </span>
                 </>
