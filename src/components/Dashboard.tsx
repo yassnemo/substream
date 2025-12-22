@@ -126,9 +126,11 @@ const Dashboard = ({ onAddNew, onOpenProfile }: DashboardProps) => {
             variants={itemVariants}
           >
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-base">S</span>
-              </div>
+              <img 
+                src="/logo.svg" 
+                alt="SubStream Logo" 
+                className="w-9 h-9"
+              />
               <span className="text-lg font-bold">
                 Sub<span className="text-primary">Stream</span>
               </span>

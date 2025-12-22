@@ -26,24 +26,22 @@ const Navbar = () => {
 
   return (
     <>
-      {/* Mobile Header - Minimal floating design with scroll blur */}
+      {/* Mobile Header - Minimal design */}
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-4 left-0 right-0 z-50 md:hidden px-5 py-4 transition-all duration-300 ${
-          scrolled ? 'bg-background/80 backdrop-blur-xl' : ''
-        }`}
+        className="fixed top-4 left-0 right-0 z-50 md:hidden px-5 py-4"
       >
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <motion.span 
-              className="text-2xl font-bold text-foreground"
+            <motion.img 
+              src="/logo.svg"
+              alt="SubStream Logo"
+              className="h-14 w-14"
               whileTap={{ scale: 0.95 }}
-            >
-              S
-            </motion.span>
+            />
           </Link>
 
           {/* Burger Menu Button - animated staggered lines */}
@@ -92,10 +90,11 @@ const Navbar = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-                  <span className="text-primary-foreground font-bold text-lg">S</span>
-                </div>
-                <div className="absolute -inset-1 bg-primary/20 rounded-xl blur-sm -z-10" />
+                <img 
+                  src="/logo.svg" 
+                  alt="SubStream Logo" 
+                  className="w-10 h-10"
+                />
               </motion.div>
               <span className="text-xl font-bold">
                 Sub<span className="text-primary">Stream</span>
@@ -118,7 +117,7 @@ const Navbar = () => {
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
-                By Yassine <ExternalLink size={12} />
+                Built by Yassine Erradouani <ExternalLink size={12} />
               </a>
             </div>
 

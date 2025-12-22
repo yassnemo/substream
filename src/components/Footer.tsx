@@ -6,9 +6,9 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const links = [
-    { label: 'Open Source', href: 'https://github.com/yerradouani/substream', icon: Github },
-    { label: 'Twitter', href: 'https://twitter.com/yerradouani', icon: Twitter },
-    { label: 'Contact', href: 'mailto:hello@substream.app', icon: Mail },
+    { label: 'Open Source', href: 'https://github.com/yassnemo/substream', icon: Github },
+    { label: 'Twitter', href: 'https://twitter.com/yerradouanii', icon: Twitter },
+    { label: 'Contact', href: 'mailto:hello@yerradouani.me', icon: Mail },
   ];
 
   // Reusable animated underline link style
@@ -61,9 +61,11 @@ const Footer = () => {
             className="space-y-4 text-center md:text-left"
           >
             <div className="flex items-center gap-3 justify-center md:justify-start">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">S</span>
-              </div>
+              <img 
+                src="/logo.svg" 
+                alt="SubStream Logo" 
+                className="w-10 h-10"
+              />
               <span className="text-xl font-bold">
                 Sub<span className="text-primary">Stream</span>
               </span>
