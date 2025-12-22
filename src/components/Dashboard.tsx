@@ -120,7 +120,7 @@ const Dashboard = ({ onAddNew, onOpenProfile }: DashboardProps) => {
       </div>
       
       <motion.div
-        className="min-h-screen bg-background pt-20 pb-32 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8"
+        className="min-h-screen bg-background pt-24 pb-32 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8"
         variants={containerVariants}
         initial="hidden"
         animate="visible"

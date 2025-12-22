@@ -324,13 +324,13 @@ const Settings = () => {
         <MobileHeader />
       </div>
 
-      <div className="min-h-screen bg-background pt-20 pb-28 md:pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="min-h-screen bg-background pt-24 pb-28 md:pb-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           {/* Header */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6"
+            className="mb-8"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">

@@ -26,16 +26,13 @@ const MobileHeader = () => {
       >
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center">
             <motion.img 
               src="/logo.svg"
               alt="SubStream Logo"
               className="h-10 w-10"
               whileTap={{ scale: 0.95 }}
             />
-            <span className="text-lg font-bold">
-              Sub<span className="text-primary">Stream</span>
-            </span>
           </Link>
 
           {/* Burger Menu Button */}
