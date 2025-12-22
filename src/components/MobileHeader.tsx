@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 
 const MobileHeader = () => {
@@ -22,7 +22,7 @@ const MobileHeader = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className="fixed top-0 left-0 right-0 z-50 md:hidden px-5 py-4 bg-background/80 backdrop-blur-xl"
+        className="fixed top-0 left-0 right-0 z-50 md:hidden px-5 py-4"
       >
         <div className="flex items-center justify-between">
           {/* Logo */}
@@ -30,7 +30,7 @@ const MobileHeader = () => {
             <motion.img 
               src="/logo.svg"
               alt="SubStream Logo"
-              className="h-10 w-10"
+              className="h-12 w-12"
               whileTap={{ scale: 0.95 }}
             />
           </Link>
@@ -89,11 +89,10 @@ const MobileHeader = () => {
                     navigate('/');
                     setIsOpen(false);
                   }}
-                  className="flex items-center gap-3 text-3xl font-medium text-foreground hover:text-primary transition-colors"
+                  className="text-3xl font-medium text-foreground hover:text-primary transition-colors"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <Home size={28} />
                   Home
                 </motion.button>
 
@@ -113,32 +112,28 @@ const MobileHeader = () => {
                   href="https://yerradouani.me" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-xl text-muted-foreground hover:text-foreground transition-colors"
+                  className="flex items-center gap-2 text-lg text-muted-foreground hover:text-foreground transition-colors"
                   onClick={() => setIsOpen(false)}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  Built by Yassine Erradouani <ExternalLink size={16} />
+                  Built by Yerradouani <ExternalLink size={14} />
                 </motion.a>
               </motion.div>
 
-              {/* Sign Out Button */}
-              <motion.div 
-                className="mt-16"
+              {/* Sign Out */}
+              <motion.button
+                onClick={handleSignOut}
+                className="mt-16 text-lg font-medium text-destructive hover:text-destructive/80 transition-colors"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ delay: 0.2, duration: 0.3 }}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <motion.button
-                  onClick={handleSignOut}
-                  className="px-8 py-3 rounded-xl bg-destructive/10 text-destructive border border-destructive/30 font-medium"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  Sign Out
-                </motion.button>
-              </motion.div>
+                Sign Out
+              </motion.button>
             </div>
           </motion.div>
         )}

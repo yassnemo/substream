@@ -30,6 +30,11 @@ const Index = () => {
   if (!loading && user && currentView === 'landing') {
     setCurrentView('dashboard');
   }
+  
+  // When user signs out, go back to landing
+  if (!loading && !user && currentView === 'dashboard') {
+    setCurrentView('landing');
+  }
 
   const handleGetStarted = () => {
     if (user) {

@@ -43,19 +43,19 @@ const Settings = () => {
   };
 
   const menuItems: { id: SettingsSection; label: string; icon: React.ReactNode; description: string }[] = [
-    { id: 'notifications', label: 'Notifications', icon: <Bell size={22} />, description: 'Email & push alerts' },
-    { id: 'account', label: 'Account', icon: <User size={22} />, description: 'Profile & security' },
-    { id: 'preferences', label: 'Preferences', icon: <SettingsIcon size={22} />, description: 'Theme & currency' },
-    { id: 'billing', label: 'Billing', icon: <CreditCard size={22} />, description: 'Plan & payments' },
-    { id: 'help', label: 'Help & Support', icon: <HelpCircle size={22} />, description: 'Get assistance' },
+    { id: 'notifications', label: 'Notifications', icon: <Bell size={20} />, description: 'Email & push alerts' },
+    { id: 'account', label: 'Account', icon: <User size={20} />, description: 'Profile & security' },
+    { id: 'preferences', label: 'Preferences', icon: <SettingsIcon size={20} />, description: 'Theme & currency' },
+    { id: 'billing', label: 'Billing', icon: <CreditCard size={20} />, description: 'Plan & payments' },
+    { id: 'help', label: 'Help & Support', icon: <HelpCircle size={20} />, description: 'Get assistance' },
   ];
 
   const renderMainMenu = () => (
     <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
-      className="space-y-2"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="space-y-1"
     >
       {menuItems.map((item, index) => (
         <motion.button
@@ -63,41 +63,31 @@ const Settings = () => {
           onClick={() => setActiveSection(item.id)}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.05 }}
-          className="w-full flex items-center justify-between p-4 rounded-2xl bg-card/50 border border-border/50 hover:border-primary/30 hover:bg-card/80 transition-all active:scale-[0.98]"
+          transition={{ delay: index * 0.03 }}
+          className="w-full flex items-center justify-between py-4 px-1 border-b border-border/30 hover:bg-muted/10 transition-colors active:bg-muted/20"
         >
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-              {item.icon}
-            </div>
+            <span className="text-muted-foreground">{item.icon}</span>
             <div className="text-left">
-              <p className="font-semibold text-foreground">{item.label}</p>
+              <p className="font-medium text-foreground">{item.label}</p>
               <p className="text-sm text-muted-foreground">{item.description}</p>
             </div>
           </div>
-          <ChevronRight className="text-muted-foreground" size={20} />
+          <ChevronRight className="text-muted-foreground" size={18} />
         </motion.button>
       ))}
 
-      {/* Sign Out Button - Mobile Only */}
-      <div className="md:hidden pt-4">
-        <Separator className="mb-4" />
-        <motion.button
-          onClick={handleSignOut}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="w-full flex items-center gap-4 p-4 rounded-2xl bg-destructive/10 border border-destructive/30 hover:bg-destructive/20 transition-all active:scale-[0.98]"
-        >
-          <div className="w-12 h-12 rounded-xl bg-destructive/20 flex items-center justify-center text-destructive">
-            <LogOut size={22} />
-          </div>
-          <div className="text-left">
-            <p className="font-semibold text-destructive">Sign Out</p>
-            <p className="text-sm text-destructive/70">Log out of your account</p>
-          </div>
-        </motion.button>
-      </div>
+      {/* Sign Out - Simple text button */}
+      <motion.button
+        onClick={handleSignOut}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+        className="w-full flex items-center gap-4 py-4 px-1 mt-4 hover:bg-muted/10 transition-colors active:bg-muted/20"
+      >
+        <LogOut size={20} className="text-destructive" />
+        <span className="font-medium text-destructive">Sign Out</span>
+      </motion.button>
     </motion.div>
   );
 
@@ -105,62 +95,54 @@ const Settings = () => {
     <motion.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: 20 }}
-      className="space-y-6"
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-1"
     >
-      <div className="space-y-4">
-        <div className="flex items-center justify-between p-4 rounded-2xl bg-card/50 border border-border/50">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-              <Mail className="text-primary" size={18} />
-            </div>
-            <div>
-              <p className="font-medium text-foreground">Payment Reminders</p>
-              <p className="text-sm text-muted-foreground">Get notified before renewals</p>
-            </div>
+      <div className="flex items-center justify-between py-4 px-1 border-b border-border/30">
+        <div className="flex items-center gap-4">
+          <Mail size={20} className="text-muted-foreground" />
+          <div>
+            <p className="font-medium text-foreground">Payment Reminders</p>
+            <p className="text-sm text-muted-foreground">Get notified before renewals</p>
           </div>
-          <Switch checked={emailReminders} onCheckedChange={setEmailReminders} />
         </div>
+        <Switch checked={emailReminders} onCheckedChange={setEmailReminders} />
+      </div>
 
-        {emailReminders && (
-          <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            className="pl-4 border-l-2 border-primary/30 ml-5"
-          >
-            <Label className="text-sm text-muted-foreground mb-3 block">
-              Days before payment
-            </Label>
-            <div className="flex gap-2">
-              {['1', '3', '7'].map((day) => (
-                <button
-                  key={day}
-                  onClick={() => setReminderDays(day)}
-                  className={`flex-1 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
-                    reminderDays === day 
-                      ? 'bg-primary text-primary-foreground' 
-                      : 'bg-muted/30 text-muted-foreground hover:bg-muted/50'
-                  }`}
-                >
-                  {day} day{day !== '1' ? 's' : ''}
-                </button>
-              ))}
-            </div>
-          </motion.div>
-        )}
-
-        <div className="flex items-center justify-between p-4 rounded-2xl bg-card/50 border border-border/50">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-secondary/10 flex items-center justify-center">
-              <Smartphone className="text-secondary" size={18} />
-            </div>
-            <div>
-              <p className="font-medium text-foreground">Push Notifications</p>
-              <p className="text-sm text-muted-foreground">Browser push alerts</p>
-            </div>
+      {emailReminders && (
+        <motion.div 
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: 'auto' }}
+          className="py-4 px-1 border-b border-border/30"
+        >
+          <Label className="text-sm text-muted-foreground mb-3 block">Days before payment</Label>
+          <div className="flex gap-2">
+            {['1', '3', '7'].map((day) => (
+              <button
+                key={day}
+                onClick={() => setReminderDays(day)}
+                className={`flex-1 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                  reminderDays === day 
+                    ? 'bg-primary text-primary-foreground' 
+                    : 'bg-muted/30 text-muted-foreground hover:bg-muted/50'
+                }`}
+              >
+                {day} day{day !== '1' ? 's' : ''}
+              </button>
+            ))}
           </div>
-          <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} />
+        </motion.div>
+      )}
+
+      <div className="flex items-center justify-between py-4 px-1 border-b border-border/30">
+        <div className="flex items-center gap-4">
+          <Smartphone size={20} className="text-muted-foreground" />
+          <div>
+            <p className="font-medium text-foreground">Push Notifications</p>
+            <p className="text-sm text-muted-foreground">Browser push alerts</p>
+          </div>
         </div>
+        <Switch checked={pushNotifications} onCheckedChange={setPushNotifications} />
       </div>
     </motion.div>
   );
@@ -169,37 +151,37 @@ const Settings = () => {
     <motion.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: 20 }}
+      exit={{ opacity: 0, x: -20 }}
       className="space-y-6"
     >
       <div className="space-y-4">
-        <div className="p-4 rounded-2xl bg-card/50 border border-border/50">
+        <div>
           <Label className="text-sm text-muted-foreground mb-2 block">Email Address</Label>
           <Input 
             value={user?.email || ''} 
             disabled 
-            className="bg-muted/20 border-border/50"
+            className="bg-muted/10 border-border/50"
           />
         </div>
 
-        <div className="p-4 rounded-2xl bg-card/50 border border-border/50">
+        <div>
           <Label className="text-sm text-muted-foreground mb-2 block">Display Name</Label>
           <Input 
             defaultValue={user?.displayName || ''} 
             placeholder="Enter your name"
-            className="bg-muted/20 border-border/50"
+            className="bg-muted/10 border-border/50"
           />
         </div>
       </div>
 
       <Separator />
 
-      <div className="p-4 rounded-2xl border border-destructive/30 bg-destructive/5">
-        <div className="flex items-center gap-3 mb-3">
-          <Shield className="text-destructive" size={18} />
-          <p className="font-medium text-destructive">Danger Zone</p>
+      <div>
+        <div className="flex items-center gap-2 mb-2">
+          <Shield className="text-destructive" size={16} />
+          <p className="font-medium text-destructive text-sm">Danger Zone</p>
         </div>
-        <p className="text-sm text-muted-foreground mb-4">
+        <p className="text-sm text-muted-foreground mb-3">
           Once you delete your account, there is no going back.
         </p>
         <Button variant="destructive" size="sm">Delete Account</Button>
@@ -211,14 +193,12 @@ const Settings = () => {
     <motion.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: 20 }}
-      className="space-y-4"
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-1"
     >
-      <div className="flex items-center justify-between p-4 rounded-2xl bg-card/50 border border-border/50">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-muted/30 flex items-center justify-center">
-            <Moon className="text-foreground" size={18} />
-          </div>
+      <div className="flex items-center justify-between py-4 px-1 border-b border-border/30">
+        <div className="flex items-center gap-4">
+          <Moon size={20} className="text-muted-foreground" />
           <div>
             <p className="font-medium text-foreground">Dark Mode</p>
             <p className="text-sm text-muted-foreground">Always use dark theme</p>
@@ -227,9 +207,9 @@ const Settings = () => {
         <Switch defaultChecked />
       </div>
 
-      <div className="p-4 rounded-2xl bg-card/50 border border-border/50">
+      <div className="py-4 px-1 border-b border-border/30">
         <Label className="text-sm text-muted-foreground mb-2 block">Currency</Label>
-        <select className="w-full p-3 rounded-xl bg-muted/20 border border-border/50 text-foreground">
+        <select className="w-full p-2.5 rounded-lg bg-muted/10 border border-border/50 text-foreground">
           <option value="USD">USD ($)</option>
           <option value="EUR">EUR (€)</option>
           <option value="GBP">GBP (£)</option>
@@ -242,12 +222,11 @@ const Settings = () => {
     <motion.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: 20 }}
-      className="space-y-6"
+      exit={{ opacity: 0, x: -20 }}
     >
-      <div className="p-6 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/30">
-        <p className="text-sm text-primary font-medium mb-2">Current Plan</p>
-        <p className="text-3xl font-bold text-foreground mb-1">Free</p>
+      <div className="p-5 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10 border border-primary/20">
+        <p className="text-xs text-primary font-medium uppercase tracking-wide mb-1">Current Plan</p>
+        <p className="text-2xl font-bold text-foreground mb-0.5">Free</p>
         <p className="text-sm text-muted-foreground">Track unlimited subscriptions</p>
       </div>
     </motion.div>
@@ -257,38 +236,29 @@ const Settings = () => {
     <motion.div
       initial={{ opacity: 0, x: 20 }}
       animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: 20 }}
-      className="space-y-3"
+      exit={{ opacity: 0, x: -20 }}
+      className="space-y-1"
     >
-      <a 
-        href="#" 
-        className="flex items-center justify-between p-4 rounded-2xl bg-card/50 border border-border/50 hover:border-primary/30 transition-colors active:scale-[0.98]"
-      >
-        <div className="flex items-center gap-3">
-          <FileText className="text-muted-foreground" size={20} />
+      <a href="#" className="flex items-center justify-between py-4 px-1 border-b border-border/30 hover:bg-muted/10 transition-colors">
+        <div className="flex items-center gap-4">
+          <FileText size={20} className="text-muted-foreground" />
           <span className="font-medium text-foreground">Documentation</span>
         </div>
-        <ChevronRight className="text-muted-foreground" size={18} />
+        <ChevronRight size={18} className="text-muted-foreground" />
       </a>
-      <a 
-        href="#" 
-        className="flex items-center justify-between p-4 rounded-2xl bg-card/50 border border-border/50 hover:border-primary/30 transition-colors active:scale-[0.98]"
-      >
-        <div className="flex items-center gap-3">
-          <MessageCircle className="text-muted-foreground" size={20} />
+      <a href="#" className="flex items-center justify-between py-4 px-1 border-b border-border/30 hover:bg-muted/10 transition-colors">
+        <div className="flex items-center gap-4">
+          <MessageCircle size={20} className="text-muted-foreground" />
           <span className="font-medium text-foreground">Contact Support</span>
         </div>
-        <ChevronRight className="text-muted-foreground" size={18} />
+        <ChevronRight size={18} className="text-muted-foreground" />
       </a>
-      <a 
-        href="#" 
-        className="flex items-center justify-between p-4 rounded-2xl bg-card/50 border border-border/50 hover:border-primary/30 transition-colors active:scale-[0.98]"
-      >
-        <div className="flex items-center gap-3">
-          <Bug className="text-muted-foreground" size={20} />
+      <a href="#" className="flex items-center justify-between py-4 px-1 border-b border-border/30 hover:bg-muted/10 transition-colors">
+        <div className="flex items-center gap-4">
+          <Bug size={20} className="text-muted-foreground" />
           <span className="font-medium text-foreground">Report a Bug</span>
         </div>
-        <ChevronRight className="text-muted-foreground" size={18} />
+        <ChevronRight size={18} className="text-muted-foreground" />
       </a>
     </motion.div>
   );
@@ -324,31 +294,25 @@ const Settings = () => {
         <MobileHeader />
       </div>
 
-      <div className="min-h-screen bg-background pt-24 pb-28 md:pb-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
+      <div className="min-h-screen bg-background pt-24 pb-24 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8 flex flex-col">
+        <div className="max-w-5xl mx-auto flex-1 flex flex-col w-full">
           {/* Header */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8"
+            className="mb-6"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                {/* Back button - shows when in subsection on mobile, always shows on desktop for main nav */}
                 <button
                   onClick={() => activeSection === 'main' ? navigate('/') : setActiveSection('main')}
-                  className="p-2 rounded-xl hover:bg-muted/30 transition-colors"
+                  className="p-2 -ml-2 rounded-xl hover:bg-muted/30 transition-colors"
                 >
                   <ArrowLeft size={20} className="text-muted-foreground" />
                 </button>
-                <div>
-                  <h1 className="text-2xl sm:text-3xl font-bold text-foreground">
-                    {activeSection === 'main' ? 'Settings' : getSectionTitle()}
-                  </h1>
-                  {activeSection === 'main' && (
-                    <p className="text-muted-foreground text-sm hidden md:block">Manage your account and preferences</p>
-                  )}
-                </div>
+                <h1 className="text-xl font-semibold text-foreground">
+                  {activeSection === 'main' ? 'Settings' : getSectionTitle()}
+                </h1>
               </div>
               
               {/* Desktop Sign Out */}
@@ -364,14 +328,14 @@ const Settings = () => {
           </motion.div>
 
           {/* Content */}
-          <div className="md:flex md:gap-6">
-            {/* Desktop Sidebar - Always show main menu */}
+          <div className="md:flex md:gap-6 flex-1">
+            {/* Desktop Sidebar */}
             <motion.nav 
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               className="hidden md:block md:w-64 shrink-0"
             >
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1">
                 {menuItems.map((item) => (
                   <button
                     key={item.id}
@@ -389,8 +353,7 @@ const Settings = () => {
               </div>
             </motion.nav>
 
-            {/* Mobile: Show main menu or section content */}
-            {/* Desktop: Always show section content */}
+            {/* Content Area */}
             <div className="flex-1">
               {/* Mobile View */}
               <div className="md:hidden">
@@ -399,7 +362,7 @@ const Settings = () => {
                 </AnimatePresence>
               </div>
 
-              {/* Desktop View - Always show section content */}
+              {/* Desktop View */}
               <motion.div 
                 key={activeSection}
                 initial={{ opacity: 0, y: 10 }}
@@ -409,6 +372,13 @@ const Settings = () => {
                 {activeSection === 'main' ? renderNotifications() : renderSection()}
               </motion.div>
             </div>
+          </div>
+          
+          {/* Footer - Fixed at bottom on mobile */}
+          <div className="mt-auto pt-12 pb-4 md:hidden">
+            <p className="text-xs text-muted-foreground text-center">
+              Designed by Yassine Erradouani
+            </p>
           </div>
         </div>
       </div>

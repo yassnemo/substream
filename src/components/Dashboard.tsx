@@ -38,7 +38,18 @@ const Dashboard = ({ onAddNew, onOpenProfile }: DashboardProps) => {
   const totalMonthly = getTotalMonthly();
   const upcoming = getUpcomingPayments(3);
   const unused = getUnusedSubscriptions();
-  const userName = user?.displayName || user?.email?.split('@')[0] || 'there';
+  
+  // Get first name only
+  const getFirstName = () => {
+    if (user?.displayName) {
+      return user.displayName.split(' ')[0];
+    }
+    if (user?.email) {
+      return user.email.split('@')[0].split('.')[0];
+    }
+    return 'there';
+  };
+  const userName = getFirstName();
 
   const formatDate = (date: string) => {
     const d = new Date(date);
