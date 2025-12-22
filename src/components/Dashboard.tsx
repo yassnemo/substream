@@ -122,14 +122,14 @@ const Dashboard = ({ onAddNew, onOpenProfile }: DashboardProps) => {
         <div className="max-w-6xl mx-auto">
           {/* Mobile Header with Logo */}
           <motion.div 
-            className="flex items-center justify-between mb-4 md:hidden"
+            className="flex items-center justify-between mb-8 md:hidden"
             variants={itemVariants}
           >
             <div className="flex items-center gap-2">
               <img 
                 src="/logo.svg" 
                 alt="SubStream Logo" 
-                className="w-9 h-9"
+                className="w-10 h-10"
               />
               <span className="text-lg font-bold">
                 Sub<span className="text-primary">Stream</span>

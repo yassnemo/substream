@@ -10,6 +10,7 @@ import Dashboard from '@/components/Dashboard';
 import AddSubscriptionModal from '@/components/AddSubscriptionModal';
 import MobileNav from '@/components/MobileNav';
 import ProfileSheet from '@/components/ProfileSheet';
+import MobileNotificationSheet from '@/components/MobileNotificationSheet';
 import FeaturesSection from '@/components/FeaturesSection';
 import Footer from '@/components/Footer';
 import { ArrowRight } from 'lucide-react';
@@ -191,6 +192,12 @@ const Index = () => {
       <ProfileSheet
         isOpen={isProfileOpen}
         onClose={() => setIsProfileOpen(false)}
+      />
+
+      {/* Mobile Notification Sheet */}
+      <MobileNotificationSheet
+        isOpen={isMobileNotificationsOpen}
+        onClose={() => setIsMobileNotificationsOpen(false)}
       />
 
       {/* Mobile Bottom Navigation */}

@@ -56,7 +56,7 @@ const Settings = () => {
             </div>
             
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/10 border border-border/50">
+              <div className="flex items-center justify-between p-4 rounded-xl md:bg-muted/10 md:border md:border-border/50">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
                     <Mail className="text-primary" size={18} />
@@ -96,7 +96,7 @@ const Settings = () => {
                 </motion.div>
               )}
 
-              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/10 border border-border/50">
+              <div className="flex items-center justify-between p-4 rounded-xl md:bg-muted/10 md:border md:border-border/50">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center">
                     <Smartphone className="text-secondary" size={18} />
@@ -121,7 +121,7 @@ const Settings = () => {
             </div>
 
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-muted/10 border border-border/50">
+              <div className="p-4 rounded-xl md:bg-muted/10 md:border md:border-border/50">
                 <Label className="text-sm text-muted-foreground mb-2 block">Email Address</Label>
                 <Input 
                   value={user?.email || ''} 
@@ -130,7 +130,7 @@ const Settings = () => {
                 />
               </div>
 
-              <div className="p-4 rounded-xl bg-muted/10 border border-border/50">
+              <div className="p-4 rounded-xl md:bg-muted/10 md:border md:border-border/50">
                 <Label className="text-sm text-muted-foreground mb-2 block">Display Name</Label>
                 <Input 
                   defaultValue={user?.displayName || ''} 
@@ -164,7 +164,7 @@ const Settings = () => {
             </div>
 
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-4 rounded-xl bg-muted/10 border border-border/50">
+              <div className="flex items-center justify-between p-4 rounded-xl md:bg-muted/10 md:border md:border-border/50">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-muted/30 flex items-center justify-center">
                     <Moon className="text-foreground" size={18} />
@@ -177,7 +177,7 @@ const Settings = () => {
                 <Switch defaultChecked />
               </div>
 
-              <div className="p-4 rounded-xl bg-muted/10 border border-border/50">
+              <div className="p-4 rounded-xl md:bg-muted/10 md:border md:border-border/50">
                 <Label className="text-sm text-muted-foreground mb-2 block">Currency</Label>
                 <select className="w-full p-2 rounded-lg bg-muted/20 border border-border/50 text-foreground">
                   <option value="USD">USD ($)</option>
@@ -216,21 +216,21 @@ const Settings = () => {
             <div className="space-y-3">
               <a 
                 href="#" 
-                className="flex items-center justify-between p-4 rounded-xl bg-muted/10 border border-border/50 hover:border-primary/30 transition-colors"
+                className="flex items-center justify-between p-4 rounded-xl md:bg-muted/10 md:border md:border-border/50 hover:border-primary/30 transition-colors"
               >
                 <span className="font-medium text-foreground">Documentation</span>
                 <span className="text-muted-foreground">→</span>
               </a>
               <a 
                 href="#" 
-                className="flex items-center justify-between p-4 rounded-xl bg-muted/10 border border-border/50 hover:border-primary/30 transition-colors"
+                className="flex items-center justify-between p-4 rounded-xl md:bg-muted/10 md:border md:border-border/50 hover:border-primary/30 transition-colors"
               >
                 <span className="font-medium text-foreground">Contact Support</span>
                 <span className="text-muted-foreground">→</span>
               </a>
               <a 
                 href="#" 
-                className="flex items-center justify-between p-4 rounded-xl bg-muted/10 border border-border/50 hover:border-primary/30 transition-colors"
+                className="flex items-center justify-between p-4 rounded-xl md:bg-muted/10 md:border md:border-border/50 hover:border-primary/30 transition-colors"
               >
                 <span className="font-medium text-foreground">Report a Bug</span>
                 <span className="text-muted-foreground">→</span>
@@ -249,8 +249,21 @@ const Settings = () => {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 flex items-center justify-between"
+            className="mb-8"
           >
+            {/* Mobile Logo */}
+            <div className="flex items-center gap-2 mb-6 md:hidden">
+              <img 
+                src="/logo.svg" 
+                alt="SubStream Logo" 
+                className="w-10 h-10"
+              />
+              <span className="text-lg font-bold">
+                Sub<span className="text-primary">Stream</span>
+              </span>
+            </div>
+            
+            <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               <button
                 onClick={() => navigate('/')}
@@ -272,6 +285,7 @@ const Settings = () => {
             <LogOut size={16} />
             <span className="hidden sm:inline">Sign Out</span>
           </Button>
+        </div>
         </motion.div>
 
         <div className="flex flex-col md:flex-row gap-6">
@@ -304,7 +318,7 @@ const Settings = () => {
             key={activeSection}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex-1 bento-card"
+            className="flex-1 md:bento-card"
           >
             {renderSection()}
           </motion.div>
