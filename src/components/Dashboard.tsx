@@ -12,6 +12,7 @@ import NotificationCenter from './NotificationCenter';
 import EditSubscriptionModal from './EditSubscriptionModal';
 import SpendingAnalytics from './SpendingAnalytics';
 import SubscriptionIcon from './SubscriptionIcon';
+import MobileHeader from './MobileHeader';
 
 interface DashboardProps {
   onAddNew: () => void;
@@ -113,29 +114,18 @@ const Dashboard = ({ onAddNew, onOpenProfile }: DashboardProps) => {
 
   return (
     <>
+      {/* Mobile Header */}
+      <div className="md:hidden">
+        <MobileHeader />
+      </div>
+      
       <motion.div
-        className="min-h-screen bg-background pt-24 pb-32 md:pb-24 px-4 sm:px-6 lg:px-8"
+        className="min-h-screen bg-background pt-20 pb-32 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
         <div className="max-w-6xl mx-auto">
-          {/* Mobile Header with Logo */}
-          <motion.div 
-            className="flex items-center justify-between mb-8 md:hidden"
-            variants={itemVariants}
-          >
-            <div className="flex items-center gap-2">
-              <img 
-                src="/logo.svg" 
-                alt="SubStream Logo" 
-                className="w-10 h-10"
-              />
-              <span className="text-lg font-bold">
-                Sub<span className="text-primary">Stream</span>
-              </span>
-            </div>
-          </motion.div>
 
           {/* Conversational Header */}
           <motion.div 
