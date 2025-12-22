@@ -37,6 +37,18 @@ const Settings = () => {
   const [pushNotifications, setPushNotifications] = useState(false);
   const [reminderDays, setReminderDays] = useState('3');
 
+  // Get user's first name and initial
+  const getFirstName = () => {
+    if (user?.displayName) return user.displayName.split(' ')[0];
+    if (user?.email) return user.email.split('@')[0];
+    return 'User';
+  };
+  
+  const getInitial = () => {
+    const name = getFirstName();
+    return name.charAt(0).toUpperCase();
+  };
+
   const handleSignOut = async () => {
     await signOut();
     navigate('/');
@@ -55,8 +67,17 @@ const Settings = () => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="space-y-1"
+      className="space-y-1 px-2"
     >
+      {/* User Avatar Section */}
+      <div className="flex flex-col items-center py-6 mb-4">
+        <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center mb-3">
+          <span className="text-3xl font-semibold text-primary">{getInitial()}</span>
+        </div>
+        <p className="text-lg font-medium text-foreground">{getFirstName()}</p>
+        <p className="text-sm text-muted-foreground">{user?.email}</p>
+      </div>
+
       {menuItems.map((item, index) => (
         <motion.button
           key={item.id}
@@ -64,7 +85,7 @@ const Settings = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.03 }}
-          className="w-full flex items-center justify-between py-4 px-1 border-b border-border/30 hover:bg-muted/10 transition-colors active:bg-muted/20"
+          className="w-full flex items-center justify-between py-4 px-3 border-b border-border/30 hover:bg-muted/10 transition-colors active:bg-muted/20 rounded-lg"
         >
           <div className="flex items-center gap-4">
             <span className="text-muted-foreground">{item.icon}</span>
@@ -83,7 +104,7 @@ const Settings = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="w-full flex items-center gap-4 py-4 px-1 mt-4 hover:bg-muted/10 transition-colors active:bg-muted/20"
+        className="w-full flex items-center gap-4 py-4 px-3 mt-4 hover:bg-muted/10 transition-colors active:bg-muted/20 rounded-lg"
       >
         <LogOut size={20} className="text-destructive" />
         <span className="font-medium text-destructive">Sign Out</span>
@@ -294,7 +315,7 @@ const Settings = () => {
         <MobileHeader />
       </div>
 
-      <div className="min-h-screen bg-background pt-24 pb-24 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8 flex flex-col">
+      <div className="min-h-screen bg-background pt-24 pb-8 md:pt-24 md:pb-24 px-4 sm:px-6 lg:px-8 flex flex-col">
         <div className="max-w-5xl mx-auto flex-1 flex flex-col w-full">
           {/* Header */}
           <motion.div 
@@ -373,14 +394,14 @@ const Settings = () => {
               </motion.div>
             </div>
           </div>
-          
-          {/* Footer - Fixed at bottom on mobile */}
-          <div className="mt-auto pt-12 pb-4 md:hidden">
-            <p className="text-xs text-muted-foreground text-center">
-              Designed by Yassine Erradouani
-            </p>
-          </div>
         </div>
+      </div>
+      
+      {/* Footer - Fixed at bottom */}
+      <div className="fixed bottom-20 left-0 right-0 py-4 md:hidden">
+        <p className="text-xs text-muted-foreground text-center">
+          Designed by Yassine Erradouani
+        </p>
       </div>
     </>
   );
